@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अध्याय 9: प्रकाश – परावर्तन तथा अपवर्तन</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Hind', 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html#subjects" class="text-teal-600 hover:text-teal-700 font-medium flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> मुख्य पृष्ठ पर जाएं
+            </a>
+            <span class="bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold border border-amber-200">भौतिक विज्ञान (Physics)</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-10">
+        <div class="text-center mb-12">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-950 mb-3">अध्याय 9: प्रकाश – परावर्तन तथा अपवर्तन</h1>
+            <p class="text-slate-600">NEP 2020: किरण आरेखों (Ray Diagrams) और आंकिक प्रश्नों का सरल डिजिटल समाधान</p>
+        </div>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-sun"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">1. प्रकाश का परावर्तन (Reflection of Light)</h2>
+            </div>
+            <p class="text-slate-700 leading-relaxed text-md mb-4">
+                जब प्रकाश की किरण किसी चमकदार सतह (जैसे दर्पण) से टकराकर वापस उसी माध्यम में लौट आती है, तो इस घटना को <strong>प्रकाश का परावर्तन</strong> कहते हैं।
+            </p>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4 text-sm">
+                <p class="font-bold text-slate-900 mb-1"><i class="fa-solid fa-gavel text-amber-600 mr-1"></i> परावर्तन के नियम:</p>
+                <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                    <li>आप्तन कोण ($\angle i$) हमेशा परावर्तन कोण ($\angle r$) के बराबर होता है। ($\angle i = \angle r$)</li>
+                    <li>आपतित किरण, दर्पण के आप्तन बिंदु पर अभिलंब तथा परावर्तित किरण, सभी एक ही तल में होते हैं।</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-calculator"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">✨ न्यूमेरिकल सॉल्वर: चिन्ह परिपाटी (Sign Convention)</h2>
+            </div>
+            <p class="text-slate-600 mb-6 text-sm md:text-base">न्यूमेरिकल्स गलत होने का 90% कारण गलत साइन (+) या (-) चुनना होता है। नीचे दिए गए दर्पण के प्रकार पर क्लिक करके तुरंत सही नियम जानें:</p>
+            
+            <div class="bg-slate-900 rounded-2xl p-6 text-white text-center">
+                <div class="mb-6 bg-slate-950 p-4 rounded-xl border border-slate-800 min-h-[120px] flex flex-col justify-center">
+                    <span id="mirror-title" class="text-lg font-bold text-teal-400 mb-2">दर्पण/लेंस का प्रकार चुनें</span>
+                    <div id="mirror-rules" class="text-sm font-mono space-y-1 text-slate-300">
+                        ऊपर दिए गए बटनों में से किसी एक पर क्लिक करें...
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="showSign('concave')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-xl text-xs font-semibold transition">अवतल दर्पण (Concave Mirror)</button>
+                    <button onclick="showSign('convex')" class="bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl text-xs font-semibold transition">उत्तल दर्पण (Convex Mirror)</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-square-root-variable"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">2. महत्वपूर्ण सूत्र (Formula Bank)</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
+                <div class="bg-purple-50/50 p-4 rounded-xl border border-purple-100">
+                    <h4 class="font-bold text-purple-950 mb-2">दर्पण सूत्र (Mirror Formula)</h4>
+                    <div class="bg-slate-900 text-white py-3 rounded-lg font-mono text-xl">
+                        1/v + 1/u = 1/f
+                    </div>
+                </div>
+                <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+                    <h4 class="font-bold text-blue-950 mb-2">लेंस सूत्र (Lens Formula)</h4>
+                    <div class="bg-slate-900 text-white py-3 rounded-lg font-mono text-xl">
+                        1/v - 1/u = 1/f
+                    </div>
+                </div>
+            </div>
+            <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 mt-4 text-sm text-slate-700">
+                💡 <strong>आवर्धन (Magnification - m):</strong> $m = h'/h = -v/u$ (दर्पण के लिए) और $m = v/u$ (लेंस के लिए)। अगर $m$ ऋणात्मक (-) है तो प्रतिबिंब वास्तविक और उल्टा होगा। अगर $m$ धनात्मक (+) है तो प्रतिबिंब आभासी और सीधा होगा।
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-red-50 text-red-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-bezier-curve"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">3. प्रकाश का अपवर्तन (Refraction of Light)</h2>
+            </div>
+            <p class="text-slate-700 leading-relaxed mb-4 text-sm md:text-base">
+                जब प्रकाश की किरण एक पारदर्शी माध्यम से दूसरे पारदर्शी माध्यम में प्रवेश करती है, तो वह अपने मूल पथ से थोड़ा विचलित (मुड़) हो जाती है। इसे <strong>प्रकाश का अपवर्तन</strong> कहते हैं।
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-900 mb-1">विरल से सघन माध्यम:</h4>
+                    <p class="text-slate-600">जब किरण हवा (विरल) से काँच (सघन) में जाती है, तो उसकी गति कम हो जाती है और वह <strong>अभिलंब की ओर</strong> मुड़ जाती है।</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-900 mb-1">स्नेल का नियम (Snell's Law):</h4>
+                    <p class="text-slate-600">किन्हीं दो माध्यमों के लिए आप्तन कोण की ज्या (sin i) तथा अपवर्तन कोण की ज्या (sin r) का अनुपात नियतांक होता है। <br><span class="font-bold text-slate-900">sin i / sin r = नियतांक (n)</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 mb-8">
+            <div class="mb-6">
+                <span class="text-teal-400 font-bold text-xs uppercase tracking-wider">वर्चुअल प्रयोगशाला</span>
+                <h3 class="text-2xl font-bold mt-1">अध्याय 9 के विशेष डिजिटल प्रैक्टिकल्स</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-lg text-blue-400 mb-2"><i class="fa-solid fa-circle-nodes mr-1"></i> PhET: प्रकाश का मुड़ना (Bending Light)</h4>
+                    <p class="text-slate-400 text-sm mb-4">इस वर्ल्ड-क्लास लेज़र सिमुलेटर में आप लेज़र ऑन करके देख सकते हैं कि पानी या काँच में जाने पर प्रकाश की किरण कैसे मुड़ती है और आप चांदे (Protractor) से कोण माप सकते हैं।</p>
+                    <a href="https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_hi.html" target="_blank" class="text-xs font-bold uppercase tracking-wider bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-lg inline-block transition">PhET लेज़र लैब खोलें</a>
+                </div>
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-lg text-emerald-400 mb-2"><i class="fa-solid fa-flask mr-1"></i> OLabs: अवतल दर्पण की फोकस दूरी</h4>
+                    <p class="text-slate-400 text-sm mb-4">ऑप्टिकल बेंच पर अवतल दर्पण, मोमबत्ती और स्क्रीन को आगे-पीछे खिसकाकर प्रतिबिंब प्राप्त करने और वास्तविक फोकस दूरी निकालने का बोर्ड प्रैक्टिकल सेटअप।</p>
+                    <a href="http://www.olabs.edu.in/?sub=74&brch=9&sim=241&cnt=1" target="_blank" class="text-xs font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 px-3 py-2 rounded-lg inline-block transition">OLabs प्रैक्टिकल देखें</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-b from-slate-900 to-indigo-950 text-white rounded-3xl p-6 md:p-10 shadow-xl">
+            <div class="text-center mb-10">
+                <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs px-3 py-1 rounded-full font-bold tracking-wider uppercase">स्व-मूल्यांकन</span>
+                <h2 class="text-3xl font-bold mt-3"><i class="fa-solid fa-brain mr-2 text-teal-400"></i> अध्याय 9: मिनी-क्विज़</h2>
+            </div>
+
+            <div class="space-y-8">
+                <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card" data-correct="0">
+                    <h3 class="text-lg font-semibold mb-4 text-slate-200">
+                        <span class="text-teal-400 font-bold mr-1">प्रश्न 1:</span> किसी वाहनों के पश्च-दृश्य दर्पण (Rear-view mirror) के रूप में किस दर्पण का उपयोग किया जाता है और इसका आवर्धन (m) कितना होता है?
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkAnswer(this, 0)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 hover:bg-slate-700/50 transition duration-200"><span>(क) उत्तल दर्पण, आवर्धन 1 से कम (m &lt; 1)</span></button>
+                        <button onclick="checkAnswer(this, 1)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 hover:bg-slate-700/50 transition duration-200"><span>(ख) अवतल दर्पण, आवर्धन 1 से अधिक (m &gt; 1)</span></button>
+                        <button onclick="checkAnswer(this, 2)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 hover:bg-slate-700/50 transition duration-200"><span>(ग) समतल दर्पण, आवर्धन 1 के बराबर</span></button>
+                        <button onclick="checkAnswer(this, 3)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 hover:bg-slate-700/50 transition duration-200"><span>(घ) उत्तल दर्पण, आवर्धन 1 से अधिक</span></button>
+                    </div>
+                    <div class="feedback hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+                </div>
+
+                <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card" data-correct="1">
+                    <h3 class="text-lg font-semibold mb-4 text-slate-200">
+                        <span class="text-teal-400 font-bold mr-1">प्रश्न 2:</span> एक डॉक्टर मरीज की आँख की जांच करने के लिए +2.0 D क्षमता (Power) का संसोधक लेंस लिखता है। यह लेंस किस प्रकार का है और इसकी फोकस दूरी कितनी होगी?
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkAnswer(this, 0)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 hover:bg-slate-700/50 transition duration-200"><span>(क) अवतल लेंस, फोकस दूरी -50 सेमी</span></button>
+                        <button onclick="checkAnswer(this, 1)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 hover:bg-slate-700/50 transition duration-200"><span>(ख) उत्तल लेंस, फोकस दूरी +50 सेमी</span></button>
+                        <button onclick="checkAnswer(this, 2)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 hover:bg-slate-700/50 transition duration-200"><span>(ग) उत्तल लेंस, फोकस दूरी +20 सेमी</span></button>
+                        <button onclick="checkAnswer(this, 3)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 hover:bg-slate-700/50 transition duration-200"><span>(घ) समतल लेंस, फोकस दूरी अनंत</span></button>
+                    </div>
+                    <div class="feedback hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // चिन्ह परिपाटी सिम्युलेटर का लॉजिक
+        function showSign(type) {
+            const title = document.getElementById('mirror-title');
+            const rules = document.getElementById('mirror-rules');
+            
+            if (type === 'concave') {
+                title.innerText = "अवतल दर्पण (Concave Mirror) के न्यूमेरिकल नियम";
+                rules.innerHTML = `
+                    <div class='text-left max-w-md mx-auto space-y-1 text-xs md:text-sm'>
+                        <div>• वस्तु की दूरी (u) = <span class='text-red-400 font-bold'>हमेशा ऋणात्मक (-)</span></div>
+                        <div>• फोकस दूरी (f) = <span class='text-red-400 font-bold'>हमेशा ऋणात्मक (-)</span></div>
+                        <div>• प्रतिबिंब दूरी (v) = <span class='text-red-400 font-bold'>ऋणात्मक (-)</span> [वास्तविक केस में]</div>
+                        <div>• प्रतिबिंब दूरी (v) = <span class='text-green-400 font-bold'>धनात्मक (+)</span> [केवल 1 आभासी केस में जब वस्तु P और F के बीच हो]</div>
+                    </div>
+                `;
+            } else if (type === 'convex') {
+                title.innerText = "उत्तल दर्पण (Convex Mirror) के न्यूमेरिकल नियम";
+                rules.innerHTML = `
+                    <div class='text-left max-w-md mx-auto space-y-1 text-xs md:text-sm'>
+                        <div>• वस्तु की दूरी (u) = <span class='text-red-400 font-bold'>हमेशा ऋणात्मक (-)</span></div>
+                        <div>• फोकस दूरी (f) = <span class='text-green-400 font-bold'>हमेशा धनात्मक (+)</span></div>
+                        <div>• प्रतिबिंब दूरी (v) = <span class='text-green-400 font-bold'>हमेशा धनात्मक (+)</span> [क्योंकि प्रतिबिंब हमेशा दर्पण के पीछे सीधा व छोटा बनता है]</div>
+                    </div>
+                `;
+            }
+        }
+
+        // क्विज़ का लॉजिक
+        const explanations = [
+            "<strong>सटीक स्पष्टीकरण:</strong> सही उत्तर (क) है। वाहनों में उत्तल दर्पण का उपयोग होता है क्योंकि यह हमेशा सीधा प्रतिबिंब बनाता है और इसका दृष्टि-क्षेत्र (Field of view) बहुत बड़ा होता है। चूंकि प्रतिबिंब वस्तु से छोटा बनता है, इसलिए आवर्धन हमेशा 1 से कम (m < 1) होता है।",
+            "<strong>सटीक स्पष्टीकरण:</strong> सही उत्तर (ख) है। लेंस की क्षमता धनात्मक (+) है, इसलिए यह एक उत्तल लेंस (Converging Lens) है। सूत्र $P = 1/f$ (मीटर में) से, $f = 1/P = 1/2 = 0.5$ मीटर यानी $+50$ सेमी।"
+        ];
+
+        function checkAnswer(selectedButton, selectedIndex) {
+            const quizCard = selectedButton.closest('.quiz-card');
+            const correctIndex = parseInt(quizCard.getAttribute('data-correct'));
+            const allButtons = quizCard.querySelectorAll('.option-btn');
+            const feedbackDiv = quizCard.querySelector('.feedback');
+            
+            const cardsArray = Array.from(document.querySelectorAll('.quiz-card'));
+            const questionIndex = cardsArray.indexOf(quizCard);
+
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === correctIndex) {
+                selectedButton.classList.add('bg-emerald-600', 'border-emerald-500', 'text-white');
+                selectedButton.innerHTML += ` <i class="fa-solid fa-circle-check ml-2"></i>`;
+                feedbackDiv.classList.remove('hidden');
+                feedbackDiv.classList.add('bg-emerald-950/40', 'border', 'border-emerald-500/30', 'text-emerald-300');
+                feedbackDiv.innerHTML = `<strong>सही उत्तर!</strong><br>` + explanations[questionIndex];
+            } else {
+                selectedButton.classList.add('bg-red-600', 'border-red-500', 'text-white');
+                selectedButton.innerHTML += ` <i class="fa-solid fa-circle-xmark ml-2"></i>`;
+                allButtons[correctIndex].classList.add('bg-emerald-900/40', 'border-emerald-600/50', 'text-emerald-400');
+                
+                feedbackDiv.classList.remove('hidden');
+                feedbackDiv.classList.add('bg-red-950/40', 'border', 'border-red-500/30', 'text-red-300');
+                feedbackDiv.innerHTML = `<strong>सीखें:</strong><br>` + explanations[questionIndex];
+            }
+        }
+    </script>
+</body>
+</html>

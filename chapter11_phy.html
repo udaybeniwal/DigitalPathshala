@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अध्याय 11: विद्युत (Electricity)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Hind', 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html#subjects" class="text-teal-600 hover:text-teal-700 font-medium flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> मुख्य पृष्ठ पर जाएं
+            </a>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold border border-blue-200">भौतिक विज्ञान (Physics)</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-10">
+        <div class="text-center mb-12">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-950 mb-3">अध्याय 11: विद्युत (Electricity)</h1>
+            <p class="text-slate-600">NEP 2020: विद्युत परिपथ, सूत्रों और आंकिक प्रश्नों का इंटरैक्टिव डिजिटल सिमुलेशन</p>
+        </div>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-bolt"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">1. विद्युत धारा एवं विभवांतर</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-700 text-sm md:text-base">
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <p class="font-bold text-slate-950 mb-1"><i class="fa-solid fa-arrow-right-arrows-to-eye text-blue-500 mr-1"></i> विद्युत धारा (Electric Current - I):</p>
+                    <p class="text-slate-600">आवेश प्रवाह की दर को विद्युत धारा कहते हैं। <br><span class="font-mono font-bold text-blue-600">I = Q / t</span><br>इसका S.I. मात्रक **एम्पियर (A)** होता है और इसे **अमीटर (Ammeter)** द्वारा श्रेणीक्रम में मापा जाता है।</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <p class="font-bold text-slate-950 mb-1"><i class="fa-solid fa-car-battery text-blue-500 mr-1"></i> विद्युत विभवांतर (Potential Difference - V):</p>
+                    <p class="text-slate-600">एकांक आवेश को एक बिंदु से दूसरे बिंदु तक लाने में किया गया कार्य। <br><span class="font-mono font-bold text-blue-600">V = W / Q</span><br>इसका S.I. मात्रक **वोल्ट (V)** होता है और इसे **वोल्टमीटर** द्वारा समानांतर क्रम में मापा जाता है।</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-calculator"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">✨ ओह्म का नियम प्रयोगशाला सिमुलेटर (V = IR)</h2>
+            </div>
+            <p class="text-slate-600 mb-6 text-sm md:text-base">नियत ताप पर किसी चालक तार में प्रवाहित धारा ($I$), उसके सिरों के बीच विभवांतर ($V$) के समानुपाती होती है। नीचे स्लाइडर्स को हिलाकर लाइव गणना देखें:</p>
+            
+            <div class="bg-slate-950 rounded-2xl p-6 text-white grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1">विभवांतर (Voltage, V): <span id="v-val" class="text-amber-400 font-mono text-sm">10 V</span></label>
+                        <input type="range" id="v-slider" min="1" max="30" value="10" oninput="calculateOhm()" class="w-full accent-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1">प्रतिरोध (Resistance, R): <span id="r-val" class="text-teal-400 font-mono text-sm">5 Ω</span></label>
+                        <input type="range" id="r-slider" min="1" max="20" value="5" oninput="calculateOhm()" class="w-full accent-teal-500">
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl text-center">
+                    <span class="text-xs text-slate-400 font-bold uppercase tracking-wider block">उत्पन्न विद्युत धारा (Current, I)</span>
+                    <div id="i-result" class="text-4xl font-extrabold text-emerald-400 my-2 font-mono">2.00 A</div>
+                    <p class="text-xs text-slate-500">सूत्र: I = V / R</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-network-wired"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">✨ प्रतिरोधों का संयोजन (Combination of Resistors)</h2>
+            </div>
+            <p class="text-slate-600 mb-6 text-sm md:text-base">यदि हम <span class="font-bold">2 Ω</span> और <span class="font-bold">3 Ω</span> के दो प्रतिरोधों को जोड़ें, तो परिणाम क्या होगा? नीचे दिए गए बटनों पर क्लिक करके देखें:</p>
+            
+            <div class="bg-slate-900 text-white p-6 rounded-2xl">
+                <div id="combo-display" class="bg-slate-950 p-4 rounded-xl border border-slate-800 min-h-[90px] flex flex-col justify-center text-center">
+                    <span class="text-sm font-bold text-slate-400">संयोजन का प्रकार चुनें</span>
+                    <p class="text-xs text-slate-500 mt-1">तुल्य प्रतिरोध (Equivalent Resistance) का विश्लेषण यहाँ दिखेगा</p>
+                </div>
+                <div class="flex justify-center gap-4 mt-4">
+                    <button onclick="showCombination('series')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-xl text-xs font-semibold transition">1. श्रेणीक्रम संयोजन (Series)</button>
+                    <button onclick="showCombination('parallel')" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-xl text-xs font-semibold transition">2. समानांतर क्रम (Parallel)</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 mb-8">
+            <div class="mb-6">
+                <span class="text-blue-400 font-bold text-xs uppercase tracking-wider">वर्चुअल लैबोरेट्री</span>
+                <h3 class="text-2xl font-bold mt-1">अध्याय 11 के विश्व-स्तरीय सिमुलेटर</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-lg text-amber-400 mb-2"><i class="fa-solid fa-charging-station mr-1"></i> PhET: सर्किट कंस्ट्रक्शन किट (DC)</h4>
+                    <p class="text-slate-400 text-sm mb-4">इस सिमुलेटर में छात्र खुद तार, बल्ब, बैटरी, अमीटर और वोल्टमीटर जोड़कर लाइव चालू परिपथ (Circuit) बना सकते हैं और इलेक्ट्रॉनों का प्रवाह देख सकते हैं।</p>
+                    <a href="https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc" target="_blank" class="text-xs font-bold uppercase tracking-wider bg-amber-600 hover:bg-amber-700 px-3 py-2 rounded-lg inline-block transition">PhET लैब में परिपथ बनाएं</a>
+                </div>
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-lg text-emerald-400 mb-2"><i class="fa-solid fa-flask mr-1"></i> OLabs: ओह्म के नियम का सत्यापन</h4>
+                    <p class="text-slate-400 text-sm mb-4">प्रतिरोधक तार के सिरों के बीच विभवांतर और उसमें प्रवाहित धारा के बीच ग्राफ खींचकर ओह्म के नियम को सत्यापित करने का बोर्ड परीक्षा स्पेशल प्रैक्टिकल।</p>
+                    <a href="http://www.olabs.edu.in/" target="_blank" class="text-xs font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 px-3 py-2 rounded-lg inline-block transition">OLabs पोर्टल खोलें</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-b from-slate-900 to-blue-950 text-white rounded-3xl p-6 md:p-10 shadow-xl">
+            <div class="text-center mb-10">
+                <span class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs px-3 py-1 rounded-full font-bold tracking-wider uppercase">न्यूमेरिकल टेस्ट एक्सप्रेस</span>
+                <h2 class="text-3xl font-bold mt-3"><i class="fa-solid fa-brain mr-2 text-amber-400"></i> अध्याय 11: लाइव न्यूमेरिकल कंसोल</h2>
+                <p class="text-slate-400 text-xs mt-1">बोर्ड पैटर्न आधारित प्रश्न हल करें और तुरंत हल देखें</p>
+            </div>
+
+            <div class="space-y-8">
+                <div class="border-b border-slate-800 pb-6">
+                    <span class="text-xs font-bold bg-blue-600/30 text-blue-400 border border-blue-500/20 px-2 py-1 rounded mb-4 inline-block">भाग अ: बहुविकल्पीय न्यूमेरिकल (MCQs)</span>
+                    <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card" data-correct="2">
+                        <h3 class="text-md font-semibold mb-4 text-slate-200"><span class="text-amber-400 font-bold">प्रश्न 1:</span> एक विद्युत बल्ब 220 V के जनित्र से जुड़ा है। यदि बल्ब से 0.50 A विद्युत धारा प्रवाहित होती है, तो बल्ब की शक्ति (Power) क्या होगी?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkMixedAnswer(this, 0)" class="option-btn text-left p-3 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(क) 11 W</span></button>
+                            <button onclick="checkMixedAnswer(this, 1)" class="option-btn text-left p-3 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(ख) 440 W</span></button>
+                            <button onclick="checkMixedAnswer(this, 2)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(ग) 110 W</span></button>
+                            <button onclick="checkMixedAnswer(this, 3)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(घ) 220 W</span></button>
+                        </div>
+                        <div class="feedback hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <div class="border-b border-slate-800 pb-6">
+                    <span class="text-xs font-bold bg-purple-600/30 text-purple-400 border border-purple-500/20 px-2 py-1 rounded mb-4 inline-block">भाग ब: रिक्त स्थान की पूर्ति (Fill in the blanks)</span>
+                    <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card">
+                        <h3 class="text-md font-semibold mb-4 text-slate-200">
+                            <span class="text-amber-400 font-bold">प्रश्न 2:</span> किसी चालक तार के पदार्थ की विद्युत विजातीय क्षमता को उसकी प्रतिरोधकता (Resistivity) कहते हैं। इसका S.I. मात्रक <span class="text-amber-400 font-bold underline px-2"> [ ? ] </span> होता है।
+                        </h3>
+                        <div class="flex gap-2 max-w-sm">
+                            <input type="text" id="blank-input-1" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white w-full focus:outline-none focus:border-teal-500" placeholder="यहाँ मात्रक लिखें (जैसे ओह्म-मीटर)...">
+                            <button onclick="checkBlank(this)" class="bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-xl text-xs font-bold transition">जाँचें</button>
+                        </div>
+                        <div class="feedback hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-xs font-bold bg-amber-600/30 text-amber-400 border border-amber-500/20 px-2 py-1 rounded mb-4 inline-block">भाग स: सत्य या असत्य (True or False)</span>
+                    <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card">
+                        <h3 class="text-md font-semibold mb-4 text-slate-200"><span class="text-amber-400 font-bold">प्रश्न 3:</span> किसी चालक तार की लंबाई को दोगुना करने पर उसका विद्युत प्रतिरोध (Resistance) घटकर आधा रह जाता है। (सत्य / असत्य)</h3>
+                        <div class="flex gap-3">
+                            <button onclick="checkTF(this, true)" class="option-btn px-6 py-2 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition">सत्य (True)</button>
+                            <button onclick="checkTF(this, false)" class="option-btn px-6 py-2 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition">असत्य (False)</button>
+                        </div>
+                        <div class="feedback hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ओह्म नियम कैलकुलेटर
+        function calculateOhm() {
+            const v = document.getElementById('v-slider').value;
+            const r = document.getElementById('r-slider').value;
+            
+            document.getElementById('v-val').innerText = v + " V";
+            document.getElementById('r-val').innerText = r + " Ω";
+            
+            const current = (v / r).toFixed(2);
+            document.getElementById('i-result').innerText = current + " A";
+        }
+
+        // प्रतिरोध संयोजन विज़ुअलाइज़र
+        function showCombination(type) {
+            const display = document.getElementById('combo-display');
+            if (type === 'series') {
+                display.innerHTML = "<span class='text-blue-400 font-bold text-md'>🔗 श्रेणीक्रम संयोजन (Series Combination):</span><p class='text-xs text-slate-300 mt-1'><strong>सूत्र:</strong> R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> <br> <strong>गणना:</strong> 2 Ω + 3 Ω = <span class='text-emerald-400 font-bold font-mono text-sm'>5 Ω</span><br><span class='text-amber-400'>निष्कर्ष:</span> इस संयोजन में तुल्य प्रतिरोध हमेशा सबसे बड़े प्रतिरोध से भी अधिक होता है।</p>";
+            } else if (type === 'parallel') {
+                display.innerHTML = "<span class='text-purple-400 font-bold text-md'>🔀 समानांतर (पार्श्वक्रम) संयोजन (Parallel Combination):</span><p class='text-xs text-slate-300 mt-1'><strong>सूत्र:</strong> 1/R<sub>p</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> <br> <strong>गणना:</strong> 1/2 + 1/3 = 5/6 &rarr; R<sub>p</sub> = 6/5 = <span class='text-emerald-400 font-bold font-mono text-sm'>1.2 Ω</span><br><span class='text-amber-400'>निष्कर्ष:</span> घरों के परिपथ इसी क्रम में होते हैं ताकि तुल्य प्रतिरोध कम हो सके।</p>";
+            }
+        }
+
+        // फीडबैक व्याख्याएं
+        const explanations = {
+            q1: "<strong>सटीक स्पष्टीकरण:</strong> सही उत्तर (ग) है। विद्युत शक्ति का सूत्र है: <strong>P = V × I</strong>। <br>यहाँ V = 220 V और I = 0.50 A दिए गए हैं। <br>P = 220 × 0.50 = <strong>110 वाट (W)</strong>।",
+            q2: "<strong>सटीक स्पष्टीकरण:</strong> सही उत्तर <strong>ओह्म-मीटर (Ω-m)</strong> है। सूत्र R = ρ(l/A) से, ρ = R × A / l बनता है, जिसका मात्रक (Ω × m<sup>2</sup>)/m = Ω-m होता है। यह पदार्थ की प्रकृति पर निर्भर करता है, तार की लंबाई पर नहीं।",
+            q3: "<strong>सटीक स्पष्टीकरण:</strong> यह कथन <strong>असत्य (False)</strong> है। किसी चालक का प्रतिरोध उसकी लंबाई के समानुपाती (R ∝ l) होता है। इसलिए लंबाई दोगुनी करने पर प्रतिरोध भी घटकर आधा नहीं होगा, बल्कि <strong>दोगुना हो जाएगा</strong>।"
+        };
+
+        // MCQ चेकर
+        function checkMixedAnswer(btn, idx) {
+            const card = btn.closest('.quiz-card');
+            const allBtns = card.querySelectorAll('.option-btn');
+            const feedback = card.querySelector('.feedback');
+            allBtns.forEach(b => b.disabled = true);
+            
+            if (idx === 2) { // 110W सही है
+                btn.classList.add('bg-emerald-600', 'border-emerald-500', 'text-white');
+                feedback.classList.remove('hidden');
+                feedback.classList.add('bg-emerald-950/40', 'border-emerald-500/30', 'text-emerald-300');
+                feedback.innerHTML = `<strong>करेक्ट न्यूमेरिकल सॉल्यूशन!</strong><br>` + explanations.q1;
+            } else {
+                btn.classList.add('bg-red-600', 'border-red-500', 'text-white');
+                allBtns[2].classList.add('bg-emerald-900/40', 'border-emerald-600/50', 'text-emerald-400');
+                feedback.classList.remove('hidden');
+                feedback.classList.add('bg-red-950/40', 'border-red-500/30', 'text-red-300');
+                feedback.innerHTML = `<strong>त्रुटि! हल को ध्यान से समझें:</strong><br>` + explanations.q1;
+            }
+        }
+
+        // रिक्त स्थान चेकर
+        function checkBlank(btn) {
+            const card = btn.closest('.quiz-card');
+            const input = document.getElementById('blank-input-1');
+            const feedback = card.querySelector('.feedback');
+            const userAns = input.value.trim();
+            
+            input.disabled = true;
+            btn.disabled = true;
+
+            feedback.classList.remove('hidden');
+            if(userAns.includes('ओह्म') || userAns.includes('ohm') || userAns.includes('Ω')) {
+                feedback.classList.add('bg-emerald-950/40', 'border-emerald-500/30', 'text-emerald-300');
+                feedback.innerHTML = `<strong>शानदार! मात्रक बिल्कुल सही लिखा है।</strong><br>` + explanations.q2;
+            } else {
+                feedback.classList.add('bg-red-950/40', 'border-red-500/30', 'text-red-300');
+                feedback.innerHTML = `<strong>गलत उत्तर, कोई बात नहीं! सही मात्रक याद करें:</strong><br>` + explanations.q2;
+            }
+        }
+
+        // सत्य/असत्य चेकर
+        function checkTF(btn, choice) {
+            const card = btn.closest('.quiz-card');
+            const allBtns = card.querySelectorAll('.option-btn');
+            const feedback = card.querySelector('.feedback');
+            allBtns.forEach(b => b.disabled = true);
+
+            feedback.classList.remove('hidden');
+            if (choice === false) { // कथन असत्य है, इसलिए 'False' दबाना सही हुआ
+                btn.classList.add('bg-emerald-600', 'border-emerald-500', 'text-white');
+                feedback.classList.add('bg-emerald-950/40', 'border-emerald-500/30', 'text-emerald-300');
+                feedback.innerHTML = `<strong>सही पकड़ा! प्रतिरोध लंबाई बढ़ने पर बढ़ता है, घटता नहीं।</strong><br>` + explanations.q3;
+            } else {
+                btn.classList.add('bg-red-600', 'border-red-500', 'text-white');
+                allBtns[1].classList.add('bg-emerald-600', 'text-white');
+                feedback.classList.add('bg-red-950/40', 'border-red-500/30', 'text-red-300');
+                feedback.innerHTML = `<strong>गलत अवधारणा, सही कॉन्सेप्ट यहाँ सीखें:</strong><br>` + explanations.q3;
+            }
+        }
+    </script>
+</body>
+</html>

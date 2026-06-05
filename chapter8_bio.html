@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अध्याय 8: आनुवंशिकता</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Hind', 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html#subjects" class="text-teal-600 hover:text-teal-700 font-medium flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> मुख्य पृष्ठ पर जाएं
+            </a>
+            <span class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold border border-emerald-200">जीव विज्ञान (Biology)</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-10">
+        <div class="text-center mb-12">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-950 mb-3">अध्याय 8: आनुवंशिकता (Heredity)</h1>
+            <p class="text-slate-600">NEP 2020: मेंडेल के नियमों और आनुवंशिक कूट का तार्किक डिजिटल अध्ययन</p>
+        </div>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-dna"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">1. आनुवंशिकता की बुनियादी परिभाषा</h2>
+            </div>
+            <p class="text-slate-700 leading-relaxed text-md mb-4">
+                जनक (Parents) से उनकी संतति में लक्षणों का पीढ़ी-दर-पीढ़ी संचरण <strong>आनुवंशिकता</strong> कहलाता है। आनुवंशिकी के क्षेत्र में सबसे पहला और महत्वपूर्ण योगदान **ग्रेगर जॉन मेंडेल (Gregor Johann Mendel)** का है, जिन्हें <strong class="text-emerald-600">"आनुवंशिकी का जनक"</strong> कहा जाता है। उन्होंने अपने प्रयोगों के लिए **उद्यान मटर (Pisum sativum)** के पौधे को चुना था।
+            </p>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-teal-50 text-teal-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-seedling"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">✨ मेंडेल का एकसंकर संकरण सिम्युलेटर (Monohybrid Cross)</h2>
+            </div>
+            <p class="text-slate-600 mb-6 text-sm md:text-base">शुद्ध लंबे (TT) और शुद्ध बौने (tt) मटर के पौधों के बीच संकरण की पीढ़ियों को देखने के लिए नीचे दिए गए बटनों पर क्लिक करें:</p>
+            
+            <div class="bg-slate-900 rounded-2xl p-6 text-white text-center">
+                <div class="mb-6 bg-slate-950 p-4 rounded-xl border border-slate-800 min-h-[110px] flex flex-col justify-center">
+                    <span id="cross-title" class="text-lg font-bold text-amber-400 mb-1">पीढ़ी चुनें</span>
+                    <p id="cross-result" class="text-sm font-mono text-slate-300">बटन दबाकर जीनोटाइप और फिनोटाइप अनुपात देखें...</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="runMendelCross('f1')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-xl text-xs font-semibold transition">F1 पीढ़ी (प्रथम संतति) देखें</button>
+                    <button onclick="runMendelCross('f2')" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-xl text-xs font-semibold transition">F2 पीढ़ी (द्वितीय संतति) देखें</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-users-rays"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">2. मानव में लिंग निर्धारण (Sex Determination)</h2>
+            </div>
+            <p class="text-slate-700 leading-relaxed text-sm md:text-base mb-4">
+                मानव की प्रत्येक कोशिका में <strong>23 जोड़े (46 गुणसूत्र)</strong> होते हैं। इनमें से 22 जोड़े पुरुष और महिला में बिल्कुल समान होते हैं, जिन्हें अलिंग सूत्र (Autosomes) कहते हैं। 23वाँ जोड़ा **लिंग गुणसूत्र (Sex Chromosomes)** कहलाता है:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-center text-sm font-bold my-4">
+                <div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-100">👩 महिला (Female) गुणसूत्र जोड़ा: XX</div>
+                <div class="p-4 bg-blue-50 text-blue-700 rounded-xl border border-blue-100">👨 पुरुष (Male) गुणसूत्र जोड़ा: XY</div>
+            </div>
+
+            <div class="my-6 max-w-md mx-auto p-4 bg-slate-950 rounded-2xl border border-slate-800 text-center text-white">
+                <span class="text-xs text-teal-400 font-bold tracking-wider uppercase block mb-3">डिजिटल आरेख: लिंग निर्धारण चक्र</span>
+                <svg viewBox="0 0 300 160" class="w-full h-auto mx-auto font-sans">
+                    <text x="40" y="25" fill="#f43f5e" font-size="12" font-weight="bold">माता (XX)</text>
+                    <text x="200" y="25" fill="#38bdf8" font-size="12" font-weight="bold">पिता (XY)</text>
+                    
+                    <circle cx="45" cy="60" r="14" fill="none" stroke="#f43f5e" stroke-width="2"/>
+                    <text x="40" y="64" fill="#ffffff" font-size="11">X</text>
+                    
+                    <circle cx="75" cy="60" r="14" fill="none" stroke="#f43f5e" stroke-width="2"/>
+                    <text x="70" y="64" fill="#ffffff" font-size="11">X</text>
+
+                    <circle cx="205" cy="60" r="14" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="200" y="64" fill="#ffffff" font-size="11">X</text>
+                    
+                    <circle cx="235" cy="60" r="14" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="230" y="64" fill="#ffffff" font-size="11">Y</text>
+
+                    <path d="M 45,74 L 100,105 M 205,74 L 110,105" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
+                    <path d="M 45,74 L 180,105 M 235,74 L 190,105" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
+
+                    <rect x="70" y="110" width="55" height="30" rx="6" fill="#f43f5e" opacity="0.3" stroke="#f43f5e" stroke-width="1.5"/>
+                    <text x="85" y="124" fill="#ffffff" font-size="11" font-weight="bold">XX</text>
+                    <text x="80" y="136" fill="#f43f5e" font-size="9">लड़की (50%)</text>
+
+                    <rect x="160" y="110" width="55" height="30" rx="6" fill="#38bdf8" opacity="0.3" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="175" y="124" fill="#ffffff" font-size="11" font-weight="bold">XY</text>
+                    <text x="171" y="136" fill="#38bdf8" font-size="9">लड़का (50%)</text>
+                </svg>
+            </div>
+            
+            <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 text-xs md:text-sm text-slate-700 font-semibold text-center">
+                📌 <strong>वैज्ञानिक सत्य:</strong> आनुवंशिक रूप से नवजात शिशु का लिंग निर्धारण पूरी तरह इस बात पर निर्भर करता है कि उसे पिता से कौन सा गुणसूत्र मिला है। यदि पिता से 'X' मिलता है तो लड़की (XX) और यदि 'Y' मिलता है तो लड़का (XY) पैदा होता है।
+            </div>
+        </section>
+
+        <section class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 mb-8">
+            <div class="mb-6">
+                <span class="text-teal-400 font-bold text-xs uppercase tracking-wider">वर्चुअल प्रयोगशाला</span>
+                <h3 class="text-2xl font-bold mt-1">अध्याय 8 के विशेष डिजिटल प्रैक्टिकल्स</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-lg text-blue-400 mb-2"><i class="fa-solid fa-dna mr-1"></i> PhET: जीन एक्सप्रेशन और लक्षण प्रयोगशाला</h4>
+                    <p class="text-slate-400 text-sm mb-4">इस वर्ल्ड-क्लास जीव विज्ञान सिमुलेटर में आप खुद जीनों की कोडिंग बदलकर देख सकते हैं कि शरीर के बाहरी लक्षणों (Phenotype) पर इसका क्या प्रभाव पड़ता है।</p>
+                    <a href="https://phet.colorado.edu/en/simulations/gene-expression-essentials" target="_blank" class="text-xs font-bold uppercase tracking-wider bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-lg inline-block transition">PhET जीन लैब खोलें</a>
+                </div>
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-lg text-emerald-400 mb-2"><i class="fa-solid fa-flask mr-1"></i> OLabs: मेंडेल के मटर प्रयोगों का सिमुलेशन</h4>
+                    <p class="text-slate-400 text-sm mb-4">मटर के गोल/झुर्रीदार बीजों तथा लंबे/बौने पौधों के बीच वर्चुअल क्रॉस कराकर पुनेट वर्ग (Punnett Square) चार्ट तैयार करने का ऑनलाइन प्रैक्टिकल एनिमेटेड प्रारूप।</p>
+                    <a href="http://www.olabs.edu.in/" target="_blank" class="text-xs font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 px-3 py-2 rounded-lg inline-block transition">OLabs विज्ञान पोर्टल</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-b from-slate-900 to-indigo-950 text-white rounded-3xl p-6 md:p-10 shadow-xl">
+            <div class="text-center mb-10">
+                <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs px-3 py-1 rounded-full font-bold tracking-wider uppercase">स्व-मूल्यांकन प्रणाली</span>
+                <h2 class="text-3xl font-bold mt-3"><i class="fa-solid fa-brain mr-2 text-teal-400"></i> अध्याय 8: मिक्स टेस्ट एक्सप्रेस</h2>
+                <p class="text-slate-400 text-xs mt-1">MCQs, रिक्त स्थान और सत्य/असत्य का समावेश</p>
+            </div>
+
+            <div class="space-y-8">
+                <div class="border-b border-slate-800 pb-6">
+                    <span class="text-xs font-bold bg-blue-600/30 text-blue-400 border border-blue-500/20 px-2 py-1 rounded mb-4 inline-block">भाग अ: बहुविकल्पीय प्रश्न (MCQs)</span>
+                    <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card" data-correct="1">
+                        <h3 class="text-md font-semibold mb-4 text-slate-200"><span class="text-teal-400 font-bold">प्रश्न 1:</span> मेंडेल के एकसंकर संकरण प्रयोग की F2 पीढ़ी (द्वितीय पीढ़ी) में प्राप्त पौधों का 'लक्षणप्ररूप' (Phenotypic Ratio) क्या था?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkMixedAnswer(this, 0)" class="option-btn text-left p-3 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(क) 1 : 2 : 1</span></button>
+                            <button onclick="checkMixedAnswer(this, 1)" class="option-btn text-left p-3 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(ख) 3 : 1</span></button>
+                            <button onclick="checkMixedAnswer(this, 2)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(ग) 9 : 3 : 3 : 1</span></button>
+                            <button onclick="checkMixedAnswer(this, 3)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(घ) ऑल टॉल (सभी लंबे)</span></button>
+                        </div>
+                        <div class="feedback hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <div class="border-b border-slate-800 pb-6">
+                    <span class="text-xs font-bold bg-purple-600/30 text-purple-400 border border-purple-500/20 px-2 py-1 rounded mb-4 inline-block">भाग ब: रिक्त स्थान की पूर्ति (Fill in the blanks)</span>
+                    <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card">
+                        <h3 class="text-md font-semibold mb-4 text-slate-200">
+                            <span class="text-teal-400 font-bold">प्रश्न 2:</span> जीवों में पाए जाने वाले वे लक्षण जो वे अपने माता-पिता से प्राप्त नहीं करते बल्कि जीवन काल में अर्जित करते हैं, उन्हें <span class="text-amber-400 font-bold underline px-2"> [ ? ] </span> लक्षण कहते हैं।
+                        </h3>
+                        <div class="flex gap-2 max-w-sm">
+                            <input type="text" id="blank-input-1" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white w-full focus:outline-none focus:border-teal-500" placeholder="यहाँ उत्तर लिखें...">
+                            <button onclick="checkBlank(this)" class="bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-xl text-xs font-bold transition">जाँचें</button>
+                        </div>
+                        <div class="feedback hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-xs font-bold bg-amber-600/30 text-amber-400 border border-amber-500/20 px-2 py-1 rounded mb-4 inline-block">भाग स: सत्य या असत्य (True or False)</span>
+                    <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card">
+                        <h3 class="text-md font-semibold mb-4 text-slate-200"><span class="text-teal-400 font-bold">प्रश्न 3:</span> पुरुष में पाए जाने वाले दोनों लिंग गुणसूत्र आकार में बिल्कुल समान और संपूर्ण जोड़े के रूप में (XX) होते हैं। (सत्य / असत्य)</h3>
+                        <div class="flex gap-3">
+                            <button onclick="checkTF(this, true)" class="option-btn px-6 py-2 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition">सत्य (True)</button>
+                            <button onclick="checkTF(this, false)" class="option-btn px-6 py-2 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition">असत्य (False)</button>
+                        </div>
+                        <div class="feedback hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // मेंडेल क्रॉस सिम्युलेटर लॉजिक
+        function runMendelCross(stage) {
+            const title = document.getElementById('cross-title');
+            const result = document.getElementById('cross-result');
+            
+            if (stage === 'f1') {
+                title.innerText = "प्रथम संतति पीढ़ी (F1 Generation) - [Tt]";
+                result.innerHTML = "🌱 <strong>फिनोटाइप (दिखने में):</strong> <span class='text-blue-400 font-bold'>100% लंबे पौधे</span> <br>🧬 <strong>जीनोटाइप (आंतरिक संरचना):</strong> सभी विषमयुग्मजी लंबे (Tt) हैं क्योंकि 'T' (लंबा) प्रभावी लक्षण है जो 't' (बौने) को छुपा देता है।";
+            } else if (stage === 'f2') {
+                title.innerText = "द्वितीय संतति पीढ़ी (F2 Generation) - [TT, Tt, tt]";
+                result.innerHTML = "📊 <strong>लक्षणप्ररूप (Phenotype Ratio):</strong> <span class='text-purple-400 font-bold'>3 : 1</span> (3 लंबे : 1 बौना) <br>🧬 <strong>जीनप्ररूप (Genotype Ratio):</strong> <span class='text-emerald-400 font-bold'>1 : 2 : 1</span> (1 शुद्ध लंबा TT : 2 अशुद्ध लंबे Tt : 1 शुद्ध बौना tt)";
+            }
+        }
+
+        // फीडबैक डेटाबेस
+        const explanations = {
+            q1: "<strong>सटीक स्पष्टीकरण:</strong> सही उत्तर (ख) है। F2 पीढ़ी में बाहर से देखने पर (Phenotype) 3 पौधे लंबे और 1 पौधा बौना दिखाई देता है, इसलिए अनुपात 3:1 होता है। यदि जीनोटाइप अनुपात पूछा जाए तो वह 1:2:1 होता है।",
+            q2: "<strong>सटीक स्पष्टीकरण:</strong> सही उत्तर <strong>अर्जित (Acquired)</strong> लक्षण है। जैसे तैरना सीखना, कटी हुई पूंछ, या ज्ञान—ये लक्षण डीएनए को प्रभावित नहीं करते और अगली पीढ़ी में नहीं जाते। इसके विपरीत 'आनुवंशिक' लक्षण (जैसे आँखों का रंग) पीढ़ी-दर-पीढ़ी स्थानांतरित होते हैं।",
+            q3: "<strong>सटीक स्पष्टीकरण:</strong> यह कथन बिल्कुल <strong>असत्य (False)</strong> है। महिलाओं में लिंग गुणसूत्र का पूर्ण जोड़ा समान (XX) होता, जबकि पुरुषों में यह जोड़ा असमान (XY) होता है, जिसमें 'Y' गुणसूत्र आकार में थोड़ा छोटा होता है।"
+        };
+
+        // MCQ चेकर
+        function checkMixedAnswer(btn, idx) {
+            const card = btn.closest('.quiz-card');
+            const allBtns = card.querySelectorAll('.option-btn');
+            const feedback = card.querySelector('.feedback');
+            allBtns.forEach(b => b.disabled = true);
+            
+            if (idx === 1) {
+                btn.classList.add('bg-emerald-600', 'border-emerald-500', 'text-white');
+                feedback.classList.remove('hidden');
+                feedback.classList.add('bg-emerald-950/40', 'border-emerald-500/30', 'text-emerald-300');
+                feedback.innerHTML = `<strong>सही उत्तर! बहुत बढ़िया।</strong><br>` + explanations.q1;
+            } else {
+                btn.classList.add('bg-red-600', 'border-red-500', 'text-white');
+                allBtns[1].classList.add('bg-emerald-900/40', 'border-emerald-600/50', 'text-emerald-400');
+                feedback.classList.remove('hidden');
+                feedback.classList.add('bg-red-950/40', 'border-red-500/30', 'text-red-300');
+                feedback.innerHTML = `<strong>गलत प्रयास, सीखें:</strong><br>` + explanations.q1;
+            }
+        }
+
+        // रिक्त स्थान चेकर
+        function checkBlank(btn) {
+            const card = btn.closest('.quiz-card');
+            const input = document.getElementById('blank-input-1');
+            const feedback = card.querySelector('.feedback');
+            const userAns = input.value.trim();
+            
+            input.disabled = true;
+            btn.disabled = true;
+
+            feedback.classList.remove('hidden');
+            if(userAns.includes('अर्जित') || userAns.toLowerCase().includes('acquired')) {
+                feedback.classList.add('bg-emerald-950/40', 'border-emerald-500/30', 'text-emerald-300');
+                feedback.innerHTML = `<strong>सटीक उत्तर! आपका कॉन्सेप्ट बहुत मजबूत है।</strong><br>` + explanations.q2;
+            } else {
+                feedback.classList.add('bg-red-950/40', 'border-red-500/30', 'text-red-300');
+                feedback.innerHTML = `<strong>त्रुटि, कोई बात नहीं! सही उत्तर समझें:</strong><br>` + explanations.q2;
+            }
+        }
+
+        // सत्य/असत्य चेकर
+        function checkTF(btn, choice) {
+            const card = btn.closest('.quiz-card');
+            const allBtns = card.querySelectorAll('.option-btn');
+            const feedback = card.querySelector('.feedback');
+            allBtns.forEach(b => b.disabled = true);
+
+            feedback.classList.remove('hidden');
+            if (choice === false) {
+                btn.classList.add('bg-emerald-600', 'border-emerald-500', 'text-white');
+                feedback.classList.add('bg-emerald-950/40', 'border-emerald-500/30', 'text-emerald-300');
+                feedback.innerHTML = `<strong>सत्य चयन! पुरुष में XY गुणसूत्र होते हैं।</strong><br>` + explanations.q3;
+            } else {
+                btn.classList.add('bg-red-600', 'border-red-500', 'text-white');
+                allBtns[1].classList.add('bg-emerald-600', 'text-white');
+                feedback.classList.add('bg-red-950/40', 'border-red-500/30', 'text-red-300');
+                feedback.innerHTML = `<strong>गलत! नियम याद करें:</strong><br>` + explanations.q3;
+            }
+        }
+    </script>
+</body>
+</html>

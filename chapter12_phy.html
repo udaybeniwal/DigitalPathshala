@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अध्याय 12: विद्युत धारा के चुंबकीय प्रभाव</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Hind', 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html#subjects" class="text-teal-600 hover:text-teal-700 font-medium flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> मुख्य पृष्ठ पर जाएं
+            </a>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold border border-blue-200">भौतिक विज्ञान (Physics)</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-10">
+        <div class="text-center mb-12">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-950 mb-3">अध्याय 12: विद्युत धारा के चुंबकीय प्रभाव</h1>
+            <p class="text-slate-600">NEP 2020: विद्युत-चुंबकत्व के नियमों और परिपथ सुरक्षा का अनुभवात्मक अध्ययन</p>
+        </div>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-magnet"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">1. चुंबकीय क्षेत्र एवं क्षेत्र रेखाएं</h2>
+            </div>
+            <p class="text-slate-700 leading-relaxed text-md mb-4">
+                किसी चुंबक के चारों ओर का वह क्षेत्र जिसमें उसके बल का पता लगाया जा सकता है, उसका <strong>चुंबकीय क्षेत्र</strong> कहलाता है। चुंबकीय क्षेत्र एक ऐसी राशि है जिसमें **परिमाण तथा दिशा दोनों** होते हैं।
+            </p>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm text-slate-600 space-y-1">
+                <p class="font-bold text-slate-900 mb-1">📌 क्षेत्र रेखाओं के मुख्य गुणधर्म (बोर्ड स्पेशल):</p>
+                <div>• ये रेखाएं चुंबक के बाहर <strong>उत्तरी ध्रुव (N) से निकलकर दक्षिणी ध्रुव (S)</strong> पर समाप्त होती हैं।</div>
+                <div>• चुंबक के भीतर इनकी दिशा दक्षिणी ध्रुव से उत्तरी ध्रुव की ओर होती है (यानी ये बंद वक्र होती हैं)।</div>
+                <div>• <strong class="text-red-600">दो क्षेत्र रेखाएं कभी भी एक-दूसरे को नहीं काटतीं</strong>, क्योंकि यदि वे काटेंगी तो कटान बिंदु पर दिशा सूचक सुई दो दिशाएं दिखाएगी जो असंभव है।</div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-toggle-on"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">✨ विद्युत-चुंबकीय प्रभाव लाइव प्रयोगशाला</h2>
+            </div>
+            <p class="text-slate-600 mb-6 text-sm md:text-base">सन् 1820 में हंस क्रिश्चियन ऑर्स्टेड ने खोजा कि जब किसी धातु के तार से विद्युत धारा बहती है, तो वह चुंबक की तरह व्यवहार करता है। नीचे दिए गए स्विच को ऑन/ऑफ करके देखें:</p>
+            
+            <div class="bg-slate-950 rounded-2xl p-6 text-white text-center">
+                <div class="mb-6 grid grid-cols-2 gap-4 items-center max-w-sm mx-auto bg-slate-900 p-4 rounded-xl border border-slate-800">
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-1">तांबे का तार स्थिति</span>
+                        <div id="wire-status" class="text-sm font-bold text-red-500 font-mono">धारा बंद (OFF)</div>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-1">दिक्सूचक सुई (Compass)</span>
+                        <div id="compass-status" class="text-sm font-bold text-slate-400 transition-transform duration-300 transform rotate-0">🧭 स्थिर (North-South)</div>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-3">
+                    <button onclick="toggleMagnet(true)" class="bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl text-xs font-semibold transition">विद्युत धारा चालू (ON) करें</button>
+                    <button onclick="toggleMagnet(false)" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-xl text-xs font-semibold transition">विद्युत धारा बंद (OFF) करें</button>
+                </div>
+                <p id="magnet-feedback" class="mt-4 text-xs md:text-sm text-teal-300 min-h-[30px] font-medium"></p>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-hand text-purple-600"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">2. दिशा निर्धारण के नियम</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                    <h3 class="font-bold text-base text-slate-950 mb-2">A. दक्षिण-हस्त अंगुष्ठ नियम (Right-Hand Thumb Rule)</h3>
+                    <p class="text-slate-600 mb-4">यदि आप अपने दाहिने हाथ में विद्युत धारावाही चालक को इस प्रकार पकड़े हुए हैं कि आपका अंगूठा धारा की दिशा की ओर संकेत करता हो, तो आपकी उंगलियां चुंबकीय क्षेत्र की रेखाओं की दिशा में लिपटनेगी।</p>
+                    
+                    <svg viewBox="0 0 200 100" class="w-32 h-auto mx-auto bg-slate-900 rounded-xl p-2">
+                        <line x1="100" y1="90" x2="100" y2="10" stroke="#f43f5e" stroke-width="4"/>
+                        <path d="M 100,15 L 95,25 M 100,15 L 105,25" stroke="#f43f5e" stroke-width="3"/>
+                        <text x="110" y="25" fill="#f43f5e" font-size="9" font-family="mono">धारा (I)</text>
+                        <ellipse cx="100" cy="50" rx="30" ry="12" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,2"/>
+                        <text x="135" y="55" fill="#38bdf8" font-size="9" font-family="mono">क्षेत्र (B)</text>
+                    </svg>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-base text-slate-950 mb-2">B. फ्लेमिंग का वामहस्त नियम (Fleming's Left-Hand Rule)</h3>
+                        <p class="text-slate-600">अपने बाएं हाथ की तर्जनी (Forefinger), मध्यमा (Middle finger) तथा अंगूठे को इस प्रकार फैलाएं कि तीनों एक-दूसरे के लंबवत हों।</p>
+                        <ul class="list-disc list-inside text-slate-700 mt-2 space-y-1 text-xs font-semibold">
+                            <li>• <strong>तर्जनी:</strong> चुंबकीय क्षेत्र की दिशा ($B$)</li>
+                            <li>• <strong>मध्यमा:</strong> चालक में प्रवाहित धारा की दिशा ($I$)</li>
+                            <li>• <strong>अंगूठा:</strong> चालक पर आरोपित <span class="text-purple-600">बल की दिशा (F)</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50 text-purple-900 border border-purple-100 p-2 rounded text-xs font-bold text-center mt-3">
+                        💡 विद्युत मोटर इसी नियम पर आधारित यांत्रिक कार्य करती है।
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-red-50 text-red-600 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-house-laptop"></i></div>
+                <h2 class="text-2xl font-bold text-slate-900">3. घरेलू विद्युत परिपथ एवं सुरक्षा उपाय</h2>
+            </div>
+            <p class="text-slate-700 mb-4 text-sm md:text-base">हमारे घरों में <strong>220 V विभवांतर और 50 Hz आवृत्ति</strong> वाली प्रत्यावर्ती धारा (AC) की आपूर्ति होती है। इसके तीन मुख्य तार होते हैं:</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs md:text-sm text-center font-semibold mb-4">
+                <div class="p-3 bg-red-50 text-red-700 rounded-xl border border-red-100">1. विदुन्मय तार (Live Wire) <br><span class="text-xs text-slate-500 font-normal">लाल रंग का रोधन</span></div>
+                <div class="p-3 bg-slate-100 text-slate-800 rounded-xl border border-slate-200">2. उदासीन तार (Neutral Wire) <br><span class="text-xs text-slate-500 font-normal">काले रंग का रोधन</span></div>
+                <div class="p-3 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-100">3. भूसंपर्क तार (Earth Wire) <br><span class="text-xs text-slate-500 font-normal">हरे रंग का रोधन</span></div>
+            </div>
+            <div class="border-t border-slate-200 pt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <p class="font-bold text-amber-950">⚠️ अतिभारण (Overloading) व लघुपथन (Short-Circuit):</p>
+                    <p class="text-slate-600 text-xs mt-1">जब लाइव और उदासीन तार सीधे संपर्क में आ जाते हैं, तो परिपथ का प्रतिरोध शून्य हो जाता है और अत्यधिक भारी धारा बहती है। इसे शॉर्ट-सर्किट कहते हैं।</p>
+                </div>
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-200 flex flex-col justify-center">
+                    <p class="font-bold text-blue-950">🛡️ विद्युत फ्यूज (Electric Fuse):</p>
+                    <p class="text-slate-600 text-xs mt-1">यह कम गलनांक वाले पदार्थ का तार होता है जो अतिभारण या शॉर्ट-सर्किट के समय गर्म होकर पिघल जाता है और परिपथ को तोड़कर महंगे उपकरणों को जलने से बचाता है।</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 mb-8">
+            <div class="mb-6">
+                <span class="text-blue-400 font-bold text-xs uppercase tracking-wider">वर्चुअल लेबोरेटरी</span>
+                <h3 class="text-2xl font-bold mt-1">अध्याय 12 के विश्व-स्तरीय सिमुलेटर</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-lg text-amber-400 mb-2"><i class="fa-solid fa-square-rss mr-1"></i> PhET: मैग्नेट और इलेक्ट्रोमैग्नेट लैब</h4>
+                    <p class="text-slate-400 text-sm mb-4">इस सिमुलेटर में आप बार मैग्नेट के चारों ओर कंपास घुमाकर बल रेखाओं की दिशा बदलते देख सकते हैं तथा एसी/डीसी विद्युत धारा से चुंबक बना सकते हैं।</p>
+                    <a href="https://phet.colorado.edu/en/simulations/magnets-and-electromagnets" target="_blank" class="text-xs font-bold uppercase tracking-wider bg-amber-600 hover:bg-amber-700 px-3 py-2 rounded-lg inline-block transition">PhET लैब का उपयोग करें</a>
+                </div>
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-lg text-emerald-400 mb-2"><i class="fa-solid fa-flask mr-1"></i> OLabs: चुंबकीय क्षेत्र रेखाएं खींचना</h4>
+                    <p class="text-slate-400 text-sm mb-4">एक छड़ चुंबक के चारों ओर चुंबकीय सुई की मदद से बिंदु लगाकर बिंदुवार पूरी चुंबकीय बल रेखाओं की रूपरेखा (Mapping) तैयार करने का ऑनलाइन प्रैक्टिकल।</p>
+                    <a href="http://www.olabs.edu.in/" target="_blank" class="text-xs font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 px-3 py-2 rounded-lg inline-block transition">OLabs विज्ञान पोर्टल</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-b from-slate-900 to-blue-950 text-white rounded-3xl p-6 md:p-10 shadow-xl">
+            <div class="text-center mb-10">
+                <span class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs px-3 py-1 rounded-full font-bold tracking-wider uppercase">वैचारिक स्व-मूल्यांकन</span>
+                <h2 class="text-3xl font-bold mt-3"><i class="fa-solid fa-brain mr-2 text-amber-400"></i> अध्याय 12: मिक्स टेस्ट कंसोल</h2>
+                <p class="text-slate-400 text-xs mt-1">तार्किक और बोर्ड पैटर्न आधारित प्रश्नोत्तरी</p>
+            </div>
+
+            <div class="space-y-8">
+                <div class="border-b border-slate-800 pb-6">
+                    <span class="text-xs font-bold bg-blue-600/30 text-blue-400 border border-blue-500/20 px-2 py-1 rounded mb-4 inline-block">भाग अ: बहुविकल्पीय प्रश्न (MCQs)</span>
+                    <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card" data-correct="3">
+                        <h3 class="text-md font-semibold mb-4 text-slate-200"><span class="text-amber-400 font-bold">प्रश्न 1:</span> किसी लंबी सीधी धारावाही परिनालिका (Solenoid) के भीतर चुंबकीय क्षेत्र (Magnetic Field) कैसा होता है?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkMixedAnswer(this, 0)" class="option-btn text-left p-3 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(क) इसके सिरों की ओर जाने पर घटता है</span></button>
+                            <button onclick="checkMixedAnswer(this, 1)" class="option-btn text-left p-3 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(ख) शून्य होता है</span></button>
+                            <button onclick="checkMixedAnswer(this, 2)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(ग) इसके सिरों की ओर जाने पर बढ़ता है</span></button>
+                            <button onclick="checkMixedAnswer(this, 3)" class="option-btn text-left p-3.5 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition"><span>(घ) इसके भीतर सभी बिंदुओं पर समान होता है</span></button>
+                        </div>
+                        <div class="feedback hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <div class="border-b border-slate-800 pb-6">
+                    <span class="text-xs font-bold bg-purple-600/30 text-purple-400 border border-purple-500/20 px-2 py-1 rounded mb-4 inline-block">भाग ब: रिक्त स्थान की पूर्ति (Fill in the blanks)</span>
+                    <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card">
+                        <h3 class="text-md font-semibold mb-4 text-slate-200">
+                            <span class="text-teal-400 font-bold">प्रश्न 2:</span> लघुपथन (Short-circuit) के समय परिपथ में अत्यधिक भारी विद्युत धारा प्रवाहित होती है क्योंकि उस समय परिपथ का कुल विद्युत प्रतिरोध लगभग <span class="text-amber-400 font-bold underline px-2"> [ ? ] </span> हो जाता है।
+                        </h3>
+                        <div class="flex gap-2 max-w-sm">
+                            <input type="text" id="blank-input-1" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white w-full focus:outline-none focus:border-teal-500" placeholder="यहाँ उत्तर लिखें (जैसे शून्य या अनंत)...">
+                            <button onclick="checkBlank(this)" class="bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-xl text-xs font-bold transition">जाँचें</button>
+                        </div>
+                        <div class="feedback hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-xs font-bold bg-amber-600/30 text-amber-400 border border-amber-500/20 px-2 py-1 rounded mb-4 inline-block">भाग स: सत्य या असत्य (True or False)</span>
+                    <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl quiz-card">
+                        <h3 class="text-md font-semibold mb-4 text-slate-200"><span class="text-amber-400 font-bold">प्रश्न 3:</span> घरों में उपयोग में लाए जाने वाले सभी उपकरण मुख्य मेन्स लाइन के साथ हमेशा श्रेणीक्रम (Series Combination) में जोड़े जाते हैं। (सत्य / असत्य)</h3>
+                        <div class="flex gap-3">
+                            <button onclick="checkTF(this, true)" class="option-btn px-6 py-2 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition">सत्य (True)</button>
+                            <button onclick="checkTF(this, false)" class="option-btn px-6 py-2 rounded-xl bg-slate-800 border border-slate-700/60 text-sm hover:bg-slate-700/50 transition">असत्य (False)</button>
+                        </div>
+                        <div class="feedback hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ऑर्स्टेड सिमुलेटर लॉजिक
+        function toggleMagnet(isOn) {
+            const wire = document.getElementById('wire-status');
+            const compass = document.getElementById('compass-status');
+            const feedback = document.getElementById('magnet-feedback');
+            
+            if (isOn) {
+                wire.innerText = "धारा चालू है (ON)";
+                wire.className = "text-sm font-bold text-emerald-400 font-mono";
+                compass.innerText = "🧭 विक्षेपित (Deflected East)";
+                compass.className = "text-sm font-bold text-amber-400 transition-transform duration-300 transform rotate-45";
+                feedback.innerHTML = "🔬 <strong>अवलोकन:</strong> तार में विद्युत धारा प्रवाहित होते ही उसके चारों ओर एक कृत्रिम <strong>चुंबकीय क्षेत्र</strong> उत्पन्न हो गया, जिसने दिक्सूचक सुई को अपनी सामान्य स्थिति से हिला दिया!";
+            } else {
+                wire.innerText = "धारा बंद (OFF)";
+                wire.className = "text-sm font-bold text-red-500 font-mono";
+                compass.innerText = "🧭 स्थिर (North-South)";
+                compass.className = "text-sm font-bold text-slate-400 transition-transform duration-300 transform rotate-0";
+                feedback.innerText = "";
+            }
+        }
+
+        // फीडबैक व्याख्याएं
+        const explanations = {
+            q1: "<strong>सटीक स्पष्टीकरण:</strong> सही उत्तर (घ) है। परिनालिका के भीतर चुंबकीय क्षेत्र रेखाएं समानांतर सीधी रेखाओं की भाँति होती हैं। यह दर्शाता है कि परिनालिका के भीतर सभी बिंदुओं पर चुंबकीय क्षेत्र का मान <strong>एकसमान (Uniform)</strong> होता है।",
+            q2: "<strong>सटीक स्पष्टीकरण:</strong> सही उत्तर <strong>शून्य (Zero) / बहुत कम</strong> है। शॉर्ट-सर्किट तब होता है जब लाइव और न्यूट्रल तार के बीच का प्लास्टिक कवच कट जाता है और वे सीधे मिल जाते हैं। प्रतिरोध शून्य होने से ओह्म के नियम (I = V/R) के अनुसार करंट का मान अचानक अत्यधिक बढ़ जाता है।",
+            q3: "<strong>सटीक स्पष्टीकरण:</strong> यह कथन <strong>असत्य (False)</strong> है। घरेलू उपकरणों को हमेशा <strong>समानांतर क्रम (Parallel Combination)</strong> में जोड़ा जाता है ताकि सबको बराबर वोल्टेज (220 V) मिले और यदि कोई एक उपकरण खराब या बंद हो, तो बाकी चलते रहें।"
+        };
+
+        // MCQ चेकर
+        function checkMixedAnswer(btn, idx) {
+            const card = btn.closest('.quiz-card');
+            const allBtns = card.querySelectorAll('.option-btn');
+            const feedback = card.querySelector('.feedback');
+            allBtns.forEach(b => b.disabled = true);
+            
+            if (idx === 3) {
+                btn.classList.add('bg-emerald-600', 'border-emerald-500', 'text-white');
+                feedback.classList.remove('hidden');
+                feedback.classList.add('bg-emerald-950/40', 'border-emerald-500/30', 'text-emerald-300');
+                feedback.innerHTML = `<strong>सटीक वैचारिक समझ!</strong><br>` + explanations.q1;
+            } else {
+                btn.classList.add('bg-red-600', 'border-red-500', 'text-white');
+                allBtns[3].classList.add('bg-emerald-900/40', 'border-emerald-600/50', 'text-emerald-400');
+                feedback.classList.remove('hidden');
+                feedback.classList.add('bg-red-950/40', 'border-red-500/30', 'text-red-300');
+                feedback.innerHTML = `<strong>त्रुटि! नियम याद करें:</strong><br>` + explanations.q1;
+            }
+        }
+
+        // रिक्त स्थान चेकर
+        function checkBlank(btn) {
+            const card = btn.closest('.quiz-card');
+            const input = document.getElementById('blank-input-1');
+            const feedback = card.querySelector('.feedback');
+            const userAns = input.value.trim();
+            
+            input.disabled = true;
+            btn.disabled = true;
+
+            feedback.classList.remove('hidden');
+            if(userAns.includes('शून्य') || userAns.includes('0') || userAns.includes('कम')) {
+                feedback.classList.add('bg-emerald-950/40', 'border-emerald-500/30', 'text-emerald-300');
+                feedback.innerHTML = `<strong>बिल्कुल सही! प्रतिरोध लुप्त हो जाता है।</strong><br>` + explanations.q2;
+            } else {
+                feedback.classList.add('bg-red-950/40', 'border-red-500/30', 'text-red-300');
+                feedback.innerHTML = `<strong>गलत प्रयास, सही वैज्ञानिक कारण समझें:</strong><br>` + explanations.q2;
+            }
+        }
+
+        // सत्य/असत्य चेकर
+        function checkTF(btn, choice) {
+            const card = btn.closest('.quiz-card');
+            const allBtns = card.querySelectorAll('.option-btn');
+            const feedback = card.querySelector('.feedback');
+            allBtns.forEach(b => b.disabled = true);
+
+            feedback.classList.remove('hidden');
+            if (choice === false) { // कथन असत्य है, इसलिए 'False' चुनना सही हुआ
+                btn.classList.add('bg-emerald-600', 'border-emerald-500', 'text-white');
+                feedback.classList.add('bg-emerald-950/40', 'border-emerald-500/30', 'text-emerald-300');
+                feedback.innerHTML = `<strong>करेक्ट! घरों में पार्श्वक्रम (समानांतर) संयोजन होता है।</strong><br>` + explanations.q3;
+            } else {
+                btn.classList.add('bg-red-600', 'border-red-500', 'text-white');
+                allBtns[1].classList.add('bg-emerald-600', 'text-white');
+                feedback.classList.add('bg-red-950/40', 'border-red-500/30', 'text-red-300');
+                feedback.innerHTML = `<strong>गलत अवधारणा, सही नियम यहाँ देखें:</strong><br>` + explanations.q3;
+            }
+        }
+    </script>
+</body>
+</html>
